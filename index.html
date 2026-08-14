@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for Lovely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F8F4EA;
+    --cream-deep: #F1EADA;
+    --ink: #2B2420;
+    --burgundy: #7E2A38;
+    --burgundy-deep: #5C1E29;
+    --gold: #C6A15B;
+    --gold-soft: #DCC48E;
+    --forest: #3E5443;
+    --forest-deep: #2C3E31;
+    --mauve: #B5899B;
+    --paper: #FBF8F1;
+    --shadow: rgba(43, 36, 32, 0.18);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100%;
+  }
+
+  body{
+    font-family: 'EB Garamond', serif;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--cream-deep) 0%, var(--cream) 60%);
+    padding: 4vh 5vw 6vh;
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    color: var(--burgundy);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.1rem;
+    opacity:0;
+    animation: fadeIn 1s ease forwards 0.2s;
+  }
+
+  h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    text-align:center;
+    margin: 0 0 0.2rem;
+    color: var(--ink);
+    opacity:0;
+    animation: fadeIn 1s ease forwards 0.4s;
+  }
+
+  .underline{
+    width: 130px;
+    height: 14px;
+    margin-bottom: 1.5rem;
+    opacity:0;
+    animation: fadeIn 1s ease forwards 0.7s;
+  }
+  .underline path{
+    fill:none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .stage{
+    position: relative;
+    width: min(92vw, 420px);
+    display:flex;
+    justify-content:center;
+    align-items: flex-start;
+    min-height: 480px;
+  }
+
+  .bouquet-wrap{
+    position: relative;
+    width: 100%;
+    z-index: 4;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+    animation: bloomIn 1s cubic-bezier(.2,.8,.3,1.1) forwards 0.3s, sway 7s ease-in-out infinite 1.3s;
+    transition: transform 1.1s cubic-bezier(.2,.7,.2,1);
+  }
+
+  .bouquet-wrap:not(.revealed):hover{
+    transform: scale(1.02) translateY(-4px);
+  }
+
+  .bouquet-wrap img{
+    width:100%;
+    height:auto;
+    display:block;
+    filter: drop-shadow(0 20px 24px var(--shadow));
+  }
+
+  .bouquet-wrap.revealed{
+    animation: none;
+    transform: translate(28%, -45px) scale(0.72) rotate(4deg);
+    z-index: 5;
+  }
+
+  @keyframes bloomIn{
+    to{ opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .letter-card{
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(88vw, 380px);
+    transform: translate(-50%, 40px) scale(0.9) rotate(-1.2deg);
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity 0.6s ease;
+  }
+
+  .letter-card.revealed{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 55px) rotate(0deg) scale(1);
+  }
+
+  .paper{
+    background: var(--paper);
+    background-image:
+      linear-gradient(var(--paper), var(--paper)),
+      repeating-linear-gradient(180deg, transparent 0, transparent 27px, rgba(43,36,32,0.045) 28px);
+    padding: 2.4rem 1.8rem 1.8rem;
+    border-radius: 2px;
+    box-shadow:
+      0 2px 4px rgba(43,36,32,0.10),
+      0 20px 30px rgba(43,36,32,0.18);
+    position: relative;
+  }
+
+  .paper::before{
+    content:'';
+    position:absolute;
+    top:-9px; left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 58px; height: 20px;
+    background: var(--burgundy);
+    opacity: 0.85;
+    border-radius: 1px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+
+  .salutation{
+    font-family:'Caveat', cursive;
+    font-size: 1.8rem;
+    color: var(--burgundy-deep);
+    margin: 0 0 0.8rem;
+  }
+
+  .letter-body{
+    font-family:'EB Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink);
+    margin: 0 0 1.5rem;
+    white-space: pre-line;
+  }
+
+  .signature{
+    text-align:right;
+    font-family:'EB Garamond', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .signature .sign-name{
+    display:block;
+    font-family:'Caveat', cursive;
+    font-size: 2rem;
+    color: var(--burgundy-deep);
+    margin-top: 0.2rem;
+  }
+
+  .hint{
+    margin-top: 1rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    color: var(--forest-deep);
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.4s, pulse 2.4s ease-in-out infinite 2.2s;
+    text-align:center;
+    z-index: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .hint.gone{ opacity: 0 !important; animation: none; pointer-events:none; }
+
+  .hint svg{
+    display:block;
+    margin: 0.3rem auto 0;
+    width: 16px; height: 16px;
+    animation: bob 1.6s ease-in-out infinite;
+  }
+
+  footer{
+    margin-top: 3rem;
+    padding-bottom: 2rem;
+    font-family:'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--mauve);
+    text-align:center;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.8s;
+  }
+
+  @keyframes fadeIn{ to{ opacity:1; } }
+  @keyframes sway{
+    0%, 100%{ transform: rotate(-0.6deg); }
+    50%{ transform: rotate(0.6deg); }
+  }
+  @keyframes bob{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(4px); }
+  }
+  @keyframes pulse{
+    0%, 100%{ opacity: 0.55; }
+    50%{ opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  @media (max-width: 420px){
+    .letter-card{ width: 92vw; }
+    .paper{ padding: 2.2rem 1.4rem 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+  <p class="eyebrow">a little something</p>
+  <h1>for Lovely :></h1>
+  <svg class="underline" viewBox="0 0 140 14" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 8 C 30 2, 60 12, 90 5 S 130 3, 138 8"/>
+  </svg>
+
+  <p class="hint" id="hint">click the bouquet to open your letter
+    <svg viewBox="0 0 16 16"><path d="M8 1 L8 13 M3 8 L8 13 L13 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </p>
+  
+  <div class="stage">
+
+    <div class="bouquet-wrap" id="bouquet">
+      <img src="bouquet.png" alt="a bouquet made just for you">
+    </div>
+
+    <div class="letter-card" id="letterCard">
+      <div class="paper">
+        <p class="salutation">hello prettyy,</p>
+        <p class="letter-body">this is just a little something to hopefully make u smile hehe and also pwede mong balikan whenever u need a little bit of warmth. anddd no pressure to reply or anything hehe i just wanted to leave u a little something u can comeback to whenever u need it bebe.
+          i hope u remember na u're doing better than u think, pretty. i'm really really proud of u, bebeee. 
+          i hope u never forget how capable and wonderful u are. hehe a little bouquet for uuu, cutie flowers na d na need diligan HAHAHA sana somehow napapangiti u neto &lt;3 
+          keep going, bebe. u've got thisss!
+          no. 1 supporter mo ko ;p</p>
+        <p class="signature">Sincerely,<span class="sign-name">shai ;)</span></p>
+      </div>
+    </div>
+
+  </div>
+
+
+  <footer>for you to keep by shaiiii</footer>
+
+  <!-- Native HTML5 Audio Element -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script>
+  const card = document.getElementById('letterCard');
+  const hint = document.getElementById('hint');
+  const bouquet = document.getElementById('bouquet');
+  const music = document.getElementById('bgMusic');
+  let revealed = false;
+
+  function toggleLetter(){
+    revealed = !revealed;
+    card.classList.toggle('revealed', revealed);
+    bouquet.classList.toggle('revealed', revealed);
+    hint.classList.toggle('gone', revealed);
+
+    // Play or Pause audio smoothly
+    if (revealed) {
+      music.play().catch(e => console.log("Audio play error: ", e));
+    } else {
+      music.pause();
+    }
+  }
+
+  bouquet.addEventListener('click', toggleLetter);
+  hint.addEventListener('click', toggleLetter);
+</script>
+
+</body>
+</html>
